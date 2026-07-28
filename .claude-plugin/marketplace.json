@@ -1,0 +1,26 @@
+{
+  "name": "redesign-kit",
+  "owner": { "name": "Riz Gosla", "url": "https://rizgosla.com" },
+  "metadata": {
+    "description": "Site redesign tooling for Claude Code, plus its pinned design-intelligence dependency",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "redesign-kit",
+      "source": "./",
+      "description": "Phased site redesign: recon, design direction with a human gate, parallel implementation, and a verified iteration loop covering design quality, WCAG 2.1 AA, and technical SEO",
+      "category": "design"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "ref": "v2.11.3"
+      },
+      "description": "Upstream design-intelligence skill this kit depends on. Pinned deliberately — bump the ref, run one redesign against it, then commit.",
+      "category": "design"
+    }
+  ]
+}

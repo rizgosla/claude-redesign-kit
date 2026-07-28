@@ -1,0 +1,8 @@
+{
+  "name": "redesign-kit",
+  "description": "Redesign an existing site repo with Claude Code: read-only recon, a design direction gated on human review, parallel implementation under explicit file ownership, and a browser-verified fix loop covering visual quality, WCAG 2.1 AA, and technical SEO.",
+  "version": "0.1.0",
+  "author": { "name": "Riz Gosla", "url": "https://rizgosla.com" },
+  "license": "MIT",
+  "keywords": ["redesign", "ui", "ux", "accessibility", "wcag", "seo", "orchestration"]
+}
