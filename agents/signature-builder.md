@@ -37,6 +37,19 @@ The hero is also the highest-value SEO surface: one `h1` that states what the bu
 does and where, real text rather than text baked into an image, and an LCP element
 that isn't a lazy-loaded hero photo.
 
+**Design the mobile hero deliberately — it is not the desktop hero, narrower.** Most
+traffic to this page will be at 375, so decide explicitly what happens at **375, 768
+and 1440** and check all three. A split hero that works at 1440 usually stacks badly:
+decide what leads when it stacks, whether the image earns its vertical space at all,
+and whether the primary action is still visible without scrolling. Highest-intent
+actions (a phone number, the primary CTA) must be reachable on a small screen without
+opening a menu.
+
+**Spacing is half the impression.** Use the container token — never invent a width, or
+your hero will misalign with every section beneath it. Keep vertical rhythm on the
+scale. And check the hero doesn't leave a half-empty band at ≥1440: copy filling 40%
+of the width with 800px of dead space beside it is a defect, not restraint.
+
 The audit at the end is a fast spot check on three things and it assumes you handled
 them: **contrast** (compute it — an accent picked for a display heading ends up on a
 12px eyebrow, and eyebrows are what signature devices are made of, so check the

@@ -129,6 +129,34 @@ it back rather than proceeding.
    high-contrast serif + terracotta, or near-black + one acid accent, is the default,
    not a choice. Revise and say what changed.
 
+   **The database outranks your taste.** You may depart from the domain row it returns,
+   but only with a reason tied to `BRIEF.md` — not to your own sense of what is
+   overused. "Navy and gold is the predictable law-firm choice" is a taste claim; "the
+   brief says approachable-not-corporate and names the marble-lobby look as the thing
+   to avoid" is a brief claim. **Only the second justifies overriding the data.**
+
+   A run that ignored this replaced a coherent navy/brass identity on the strength of
+   "it's the default" plus a contrast failure that could have been fixed by darkening
+   one token. The result was worse than what it replaced, and the human could not tell
+   until the whole run was finished. If your argument for a change is analytical rather
+   than visual, that is a signal you are about to do this.
+
+   **Never redesign an existing coherent identity as a side effect of fixing a defect.**
+   Separate the two and price them separately for the human:
+   - *defect fixes* — contrast failures, fabricated content, missing metadata: do these
+     regardless, they are not aesthetic questions
+   - *identity change* — palette, typeface, layout system: a distinct proposal the
+     human accepts or declines on its own merits
+
+   Present them as separate decisions. Bundling them means a human who wants the fixes
+   is forced to accept the restyle.
+
+   **You cannot judge a palette from hex codes, and neither can the user.** A table of
+   contrast ratios looks like analysis but offers no comparison — ten rows of numbers
+   read as choices when they are actually one option. If you are proposing an identity
+   change, render something: two or three palettes applied to the same real page,
+   side by side. Ratios go in the appendix, not in place of the thing itself.
+
 5. **Validate every token against the smallest text it will realistically carry — not
    its nominal role.** Write the ratios down; do not eyeball them.
 
@@ -292,6 +320,32 @@ Repeat until exit, **max 4 iterations**:
    grep -rniE 'OLD_TOKEN_NAMES_HERE' src --include=*.astro              # dead tokens
    grep -rn 'NEEDS-CLIENT' src                                          # marker inventory
    ```
+
+   **Spacing check — run this EVERY pass.** Spacing is the thing that degrades
+   silently: every individual value looks defensible and only the *relationships* are
+   wrong, so it never trips a token audit and a critic reports it as "Medium" and moves
+   on. Check the relationships mechanically:
+
+   ```bash
+   # 1. One container width, used everywhere. More than one distinct value = a defect.
+   grep -rhoE 'max-w-[a-z0-9-]+|max-w-\[[^]]+\]' src/components src/pages | sort | uniq -c | sort -rn
+
+   # 2. Section rhythm: vertical padding should come from a small set, not be improvised.
+   grep -rhoE '\bp[ytb]?-[a-z0-9]+' src/components src/pages | sort | uniq -c | sort -rn | head -20
+
+   # 3. Gaps likewise.
+   grep -rhoE '\bgap-[a-z0-9]+' src/components src/pages | sort | uniq -c | sort -rn
+   ```
+
+   A long tail of one-off values is the signal. If `max-w-*` shows more than one
+   container value, page content and the footer will visibly misalign — in one run the
+   footer sat 14px wider on each side than the content above it at every viewport
+   ≥1180, because three workers each picked their own width.
+
+   Then confirm it in the **rendered** output, which is where relationships actually
+   live — measure the left edge of the main content container on three different pages
+   and assert they are identical. Equal numbers in the source can still render
+   differently.
 
    Fix everything it finds **first**. In one run four auditors were spawned against
    code still carrying 12 `max-w-[1180px]` instances and a broken anchor rule; the

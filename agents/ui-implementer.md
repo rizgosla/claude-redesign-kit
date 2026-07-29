@@ -37,8 +37,24 @@ task says otherwise. Touch only what the task names.
 
   Then the rest of the floor as you go: 44px targets, headings in order with no level
   skipped, one `h1`, landmarks, error text tied to its field with `aria-describedby`
-  and announced, reduced-motion guard on anything that animates, no horizontal scroll
-  at 375px.
+  and announced, reduced-motion guard on anything that animates.
+
+- **Build mobile AND desktop — both are primary.** Do not build for 1440 and let the
+  breakpoints fall where they may. For every layout you touch, decide deliberately what
+  happens at **375, 768 and 1440**, and check all three before reporting done. 768 is
+  where layouts break most often; 375 is where most of this traffic actually is.
+  - No horizontal scroll and nothing clipped at 375.
+  - When columns stack, the reading order still makes sense.
+  - Tap targets ≥44px at every size, not just where it was convenient.
+  - Images reflow rather than shrink; nothing overlaps.
+  - Density parity: it should feel like one design at three sizes, not comfortable at
+    1440 and cramped at 375.
+
+- **Spacing comes from the scale, and the relationships matter more than the values.**
+  Use the container token for every content wrapper — never invent a width. Section
+  padding comes from a small set of tokens, not improvised per section. If your page
+  will sit above or below someone else's, your container must be the *same* token as
+  theirs, or the seam shows as a visible misalignment.
 - Per-page SEO: unique `<title>` and meta description written for a human, exactly one
   `h1`, canonical, OG tags, descriptive link text, `<a href>` navigation that works
   without JS, images with width/height so nothing shifts.
