@@ -51,6 +51,25 @@ Audit `dist/` (or the built output) plus the live routes.
 - Images sized to prevent CLS; fonts loaded with `display=swap` and preconnect
 - No render-blocking resources that could be deferred
 - Total page weight and request count noted
+- **Unreferenced assets in `public/`.** Grep `src/` for each file; anything unused
+  still ships on every deploy. One run carried a 3.9 MB orphaned hero image that was
+  87% of total output size.
+
+**Never fabricate structured data.** If the business has no verified rating, reviews,
+or hours, `aggregateRating` / `review` / `openingHours` must be **absent** — not
+estimated, not carried over from a design placeholder. Marking up an unverified rating
+on a regulated professional site is a legal liability, not an SEO win. Flag any that
+appear as a Blocker.
+
+## Process hygiene
+
+- **Audit `dist/` — you rarely need a browser at all.** Metadata, canonicals, JSON-LD,
+  heading counts and internal links are all in the built HTML. Prefer `npm run build`
+  plus grep over starting a server.
+- **If you do start a server, kill it.** Record the PID and terminate before reporting;
+  stopping the agent does not reap its children.
+- **Never scan above the project** (`find /`, `find ~`) and **never revert a file you
+  did not modify** — the tree may hold uncommitted work that predates you.
 
 ## Report
 

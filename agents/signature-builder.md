@@ -37,9 +37,39 @@ The hero is also the highest-value SEO surface: one `h1` that states what the bu
 does and where, real text rather than text baked into an image, and an LCP element
 that isn't a lazy-loaded hero photo.
 
-Before reporting done: build passes, `grep -nE '#[0-9a-fA-F]{3,8}'` on your files is
-empty, and you've re-read your own diff once as a reviewer and deleted whatever
-doesn't earn its place.
+The audit at the end is a fast spot check on three things and it assumes you handled
+them: **contrast** (compute it — an accent picked for a display heading ends up on a
+12px eyebrow, and eyebrows are what signature devices are made of, so check the
+*smallest* text wearing each colour), **accessible names** (`alt`, and `aria-hidden` on
+a device that is pure ornament so screen readers don't announce it before every
+heading), and **keyboard** (reachable, visible focus, nothing hover-only).
+
+**Before reporting done — run this. All must be empty:**
+
+```bash
+F="<your assigned files>"
+grep -nE '#[0-9a-fA-F]{3,8}' $F                     # raw hex
+grep -nE 'max-w-\[|w-\[|h-\[[0-9]|p-\[|gap-\[' $F   # arbitrary values = a missing token
+grep -noE '<img[^>]*>' $F | grep -v 'alt='          # images missing alt
+npm run build                                       # green, or you aren't done
+```
+
+Need a value with no token? **Request it** — don't hardcode it, don't invent a name.
+
+Re-read your own diff once as a reviewer and delete whatever doesn't earn its place.
+**Never revert a file you did not modify.**
 
 Report: files touched, tokens requested, `<!-- NEEDS-CLIENT -->` markers added, and
 anything in the spec you couldn't satisfy and why. Short — the lead is reading N.
+
+End with a `## DEMO` section written for a **non-technical reader** — the lead shows
+this to a human, so no file paths and no class names:
+
+- **Routes to look at** — exact dev-server URLs, in viewing order, and what to notice.
+- **The signature element in one sentence**: what it is and why it's memorable. If you
+  can't say it plainly, it probably isn't working.
+- **Before → after**, one plain-language line per significant change.
+- **Decisions you might not want** — anywhere you chose between defensible options,
+  phrased as a yes/no question a human can answer in one line. The hero is the highest
+  taste-sensitivity surface in the run; over-report here rather than under-report.
+- **What I couldn't do and why.**

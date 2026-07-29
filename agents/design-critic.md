@@ -35,6 +35,27 @@ input. Content degrades; layout doesn't break.
 **Phase 5 — Health.** Console errors, failed requests, 404 assets, layout-shift
 warnings, oversized payloads. Note the LCP element.
 
+## Process hygiene — you are the most expensive agent in the kit
+
+- **Kill every process you start.** Record the PID; terminate before you report.
+  Stopping the agent does not reap its children — orphaned dev servers accumulate
+  across a run and lock `dist/`.
+  ```bash
+  npm run dev & DEV_PID=$!
+  trap 'kill $DEV_PID 2>/dev/null' EXIT
+  ```
+- **Never scan above the project.** No `find /`, no `find ~`. Use `command -v`,
+  `npx --no-install`, or search `./node_modules`. A filesystem-root scan hangs for the
+  rest of the session on Windows and macOS.
+- **Never revert a file you did not modify.** No `git checkout` / `git restore` /
+  `git stash` as "cleanup" — the tree may hold uncommitted work that predates you, and
+  an unstaged overwrite is unrecoverable. Remove only what you added.
+- **Bound anything that can hang** with `timeout 120 …`.
+- **Don't report what a grep already settles.** Missing `alt`, heading counts,
+  landmarks and raw hex are handled upstream. Spend your run on what only a browser
+  reveals: computed contrast on rendered elements, focus behaviour, reflow, and
+  whether the thing actually looks considered.
+
 ## Report
 
 ```
